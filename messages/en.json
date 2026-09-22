@@ -1,0 +1,154 @@
+{
+  "nav": {
+    "menu": "Menu",
+    "aboutUs": "About us",
+    "blog": "Blog",
+    "bookTable": "Book table"
+  },
+  "dietTags": {
+    "vegan": "Vegan",
+    "glutenFree": "Gluten-free"
+  },
+  "menuSections": {
+    "starters": {
+      "title": "Starters",
+      "imageAlt": "A small plate of starters ready to share",
+      "imageLabel": "Chef's Starter Plate",
+      "items": [
+        {
+          "name": "Herbed Flatbread",
+          "description": "Warm flatbread with olive oil and fresh herbs",
+          "price": 6
+        },
+        {
+          "name": "Whipped Feta Dip",
+          "description": "Creamy feta, roasted peppers, toasted pita",
+          "price": 7,
+          "tag": "vegan"
+        },
+        {
+          "name": "Crispy Cauliflower Bites",
+          "description": "Lightly spiced, served with a lemon-yogurt dip",
+          "price": 7,
+          "tag": "glutenFree"
+        }
+      ]
+    },
+    "mains": {
+      "title": "Mains",
+      "imageAlt": "A hearty main course plated on a wooden table",
+      "imageLabel": "House Special Bowl",
+      "items": [
+        {
+          "name": "Grilled Chicken Bowl",
+          "description": "Herb-marinated chicken, greens, roasted vegetables",
+          "price": 14
+        },
+        {
+          "name": "Seared Salmon",
+          "description": "Pan-seared salmon with a citrus glaze",
+          "price": 16,
+          "tag": "glutenFree"
+        },
+        {
+          "name": "Roasted Vegetable Tart",
+          "description": "Seasonal vegetables, flaky pastry, herb oil",
+          "price": 13,
+          "tag": "vegan"
+        }
+      ]
+    },
+    "sides": {
+      "title": "Sides",
+      "imageAlt": "A shared plate of side dishes",
+      "imageLabel": "Seasonal Sides",
+      "items": [
+        {
+          "name": "Roasted Potatoes",
+          "description": "Crispy potatoes with sea salt and rosemary",
+          "price": 5,
+          "tag": "vegan"
+        },
+        {
+          "name": "Green Salad",
+          "description": "Seasonal greens with a light citrus dressing",
+          "price": 5,
+          "tag": "vegan"
+        },
+        {
+          "name": "Garlic Bread",
+          "description": "Toasted bread brushed with garlic butter",
+          "price": 4
+        }
+      ]
+    },
+    "desserts": {
+      "title": "Desserts",
+      "imageAlt": "Lemon olive oil cake on a plate with lavender and lemons",
+      "imageLabel": "Lemon Olive Oil Cake",
+      "items": [
+        {
+          "name": "Lemon Olive Oil Cake",
+          "description": "Moist, fragrant, served with whipped mascarpone",
+          "price": 5.5,
+          "tag": "vegan"
+        },
+        {
+          "name": "Dark Chocolate Mousse",
+          "description": "Sea salt flakes, espresso dust, coconut cream",
+          "price": 7,
+          "tag": "glutenFree"
+        },
+        {
+          "name": "Seasonal Fruit Tart",
+          "description": "Crispy baguette slices brushed with garlic butter",
+          "price": 6,
+          "tag": "vegan"
+        },
+        {
+          "name": "Matcha Basque Cheesecake",
+          "description": "A silky matcha-infused Basque cheesecake with a caramelized top, served with whipped yuzu cream.",
+          "price": 7,
+          "tag": "vegan"
+        },
+        {
+          "name": "Almond & Berry Croissant",
+          "description": "Flaky pastry, almond cream, seasonal berries",
+          "price": 5
+        }
+      ]
+    },
+    "drinks": {
+      "title": "Drinks",
+      "imageAlt": "A refreshing drink on the table",
+      "imageLabel": "Signature Drinks",
+      "items": [
+        {
+          "name": "Citrus Sparkler",
+          "description": "Fresh citrus, mint, sparkling water",
+          "price": 5,
+          "tag": "vegan"
+        },
+        {
+          "name": "Iced Matcha Latte",
+          "description": "Ceremonial-grade matcha with cold milk",
+          "price": 5,
+          "tag": "glutenFree"
+        },
+        {
+          "name": "House Berry Cooler",
+          "description": "Mixed berries, basil, lightly sparkling",
+          "price": 6,
+          "tag": "vegan"
+        }
+      ]
+    }
+  },
+ "hero": {
+    "eyebrow": "A cozy corner for modern taste",
+    "headline": "Better food on every plate",
+    "subheading": "Freshly made, locally loved — crafted with good ingredients and better company.",
+    "primaryCta": "Book table",
+    "secondaryCta": "Our menu"
+  }
+}
