@@ -9,6 +9,18 @@
     "vegan": "Vegan",
     "glutenFree": "Gluten-free"
   },
+  "navbar": {
+    "cta": "Let's Collaborate",
+    "menuToggleLabel": "Menu",
+    "items": [
+      { "title": "About us", "href": "#" },
+      { "title": "Services", "href": "#" },
+      { "title": "Work", "href": "#" },
+      { "title": "Team", "href": "#" },
+      { "title": "Pricing", "href": "#" },
+      { "title": "Awards", "href": "#" }
+    ]
+  },
   "menuSections": {
     "starters": {
       "title": "Starters",
@@ -144,10 +156,17 @@
       ]
     }
   },
- "hero": {
-    "eyebrow": "A cozy corner for modern taste",
-    "headline": "Better food on every plate",
-    "subheading": "Freshly made, locally loved — crafted with good ingredients and better company.",
+  "hero14": {
+    "title": "Describe the screen. Ship the block.",
+    "description": "Turn a plain-language brief into a production-ready block you can copy into your app.",
+    "imageAlt": "A pastel wildflower meadow at golden hour",
+    "primaryCta": "Browse Blocks",
+    "secondaryCta": "How It Works"
+  },
+  "hero": {
+    "eyebrow": "Fresh flavors, warm welcome",
+    "headline": "Great food, made to share",
+    "subheading": "Cooked fresh every day, with honest ingredients and a warm table waiting for you.",
     "primaryCta": "Book table",
     "secondaryCta": "Our menu"
   }

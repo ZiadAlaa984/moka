@@ -22,6 +22,8 @@ import { Button } from "@/components/ui/button";
 
 
 <!-- 
-data file
-add language 
+add all data 
+add animation 
+full test 
+deployment
  -->
