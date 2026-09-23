@@ -14,8 +14,10 @@ const VISIT = {
   description:
     "Bite is about simple pleasures — good food, warm space, and moments worth slowing down for.",
 
-  bookTable: { label: "Book table", href: "/booktable" },
-  googleMaps: {
+bookTable: {
+  label: "Contact Us",
+  href: "https://wa.me/201225747823",
+},  googleMaps: {
     label: "Google maps",
     href: "https://maps.app.goo.gl/oSYbrFuXUa6PdZk4A",
   },

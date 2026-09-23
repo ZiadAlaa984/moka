@@ -8,6 +8,8 @@ import { cn } from '@/lib/utils'
 
 import { Cta, type CtaProps } from '../../shared/cta'
 import { BlockBuilderDemo } from './block-builder-demo'
+import { Star } from 'lucide-react'
+import { Badge } from '@/components/ui/badge'
 
 export interface Hero14Props {
   title: string
@@ -19,6 +21,9 @@ export interface Hero14Props {
   logos?: string[]
   animation?: 'none' | 'subtle'
   variant?: 'standard' | 'compact'
+  googleRating?: number
+  googleReviewCount?: number
+  googleMapsUrl?: string
 }
 
 const variantStyles = {
@@ -102,6 +107,9 @@ function Reveal({
 
 export function Hero14({
   title,
+  googleMapsUrl,
+  googleRating,
+  googleReviewCount,
   description,
   primaryCTA,
   secondaryCTA,
@@ -114,6 +122,62 @@ export function Hero14({
   const reduce = useReducedMotion()
   const animate = animation === 'subtle' && !reduce
   const vs = variantStyles[variant]
+
+  function StarRating({ rating }: Readonly<{ rating: number }>) {
+  return (
+    <div className="relative flex items-center gap-0.5">
+      {/* background (empty) stars */}
+      <div className="flex items-center gap-0.5">
+        {Array.from({ length: 5 }).map((_, i) => (
+          <Star
+            key={i}
+            className="size-3.5 fill-muted-foreground/20 text-muted-foreground/20"
+            strokeWidth={1.5}
+          />
+        ))}
+      </div>
+
+      {/* foreground (filled) stars, clipped to rating percentage */}
+      <div
+        className="absolute inset-0 flex items-center gap-0.5 overflow-hidden"
+        style={{ width: `${(Math.max(0, Math.min(rating, 5)) / 5) * 100}%` }}
+      >
+        {Array.from({ length: 5 }).map((_, i) => (
+          <Star
+            key={i}
+            className="size-3.5 shrink-0 fill-amber-400 text-amber-400"
+            strokeWidth={1.5}
+          />
+        ))}
+      </div>
+    </div>
+  )
+}
+
+  const eyebrowElement = googleRating != null && (
+    <a 
+     href={googleMapsUrl}
+      target="_blank"
+      >
+      <Badge
+    variant={"outline"}
+     
+      rel="noopener noreferrer"
+   
+    >
+      <span >Google reviews</span>
+      <StarRating rating={googleRating} />
+      <span className="font-semibold flex items-center gap-1">
+        {googleRating.toFixed(1)}
+        {googleReviewCount != null && (
+          <span className="ml-0.5 ">
+            ({googleReviewCount})
+          </span>
+        )}
+      </span>
+    </Badge>
+    </a>
+  )
 
   const titleElement = title && (
     <h1
@@ -173,7 +237,7 @@ const mediaElement = image && (
   )
 
   return (
-    <section className="bg-background relative isolate w-full overflow-hidden">
+    <section id='hero' className="bg-background relative isolate w-full overflow-hidden">
       <motion.div
         className={cn(
           'relative z-10 mx-auto flex max-w-6xl flex-col items-center px-6',
@@ -198,6 +262,8 @@ const mediaElement = image && (
               vs.header,
             )}
           >
+                        {eyebrowElement}
+
             {titleElement}
             {descriptionElement}
           </Reveal>

@@ -1,4 +1,4 @@
-import { Cairo, Geist, Geist_Mono, Inter } from "next/font/google";
+import { Cairo, Geist_Mono, Inter, Urbanist } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
@@ -11,7 +11,7 @@ import Navbar01 from "../navbar-01/page";
 import FooterPage from "../footer-01/page";
 
 
-const geistHeading = Geist({ subsets: ["latin"], variable: "--font-heading" });
+const urbanistHeading = Urbanist({ subsets: ["latin"], variable: "--font-heading" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 const fontMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
 const cairo = Cairo({ subsets: ["arabic", "latin"], variable: "--font-arabic" });
@@ -41,14 +41,15 @@ export default async function RootLayout({
       lang={locale}
       dir={locale === "ar" ? "rtl" : "ltr"}
       suppressHydrationWarning
-      className={cn(
-        "antialiased",
-        fontMono.variable,
-        inter.variable,
-        geistHeading.variable,
-        cairo.variable,
-        locale === "ar" ? "[font-family:var(--font-arabic)]" : "font-sans"
-      )}
+  className={cn(
+  "antialiased",
+  fontMono.variable,
+  inter.variable,
+  urbanistHeading.variable,
+  cairo.variable,
+  locale === "ar" && "[--font-heading:var(--font-arabic)]",
+  locale === "ar" ? "[font-family:var(--font-arabic)]" : "font-sans"
+)}
     >
       <body>
         <NextIntlClientProvider>

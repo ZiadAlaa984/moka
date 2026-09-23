@@ -1,24 +1,17 @@
 {
-  "nav": {
-    "menu": "Menu",
-    "aboutUs": "About us",
-    "blog": "Blog",
-    "bookTable": "Book table"
-  },
   "dietTags": {
     "vegan": "Vegan",
     "glutenFree": "Gluten-free"
   },
   "navbar": {
-    "cta": "Let's Collaborate",
+    "cta": "Contact Us",
     "menuToggleLabel": "Menu",
     "items": [
-      { "title": "About us", "href": "#" },
-      { "title": "Services", "href": "#" },
-      { "title": "Work", "href": "#" },
-      { "title": "Team", "href": "#" },
-      { "title": "Pricing", "href": "#" },
-      { "title": "Awards", "href": "#" }
+      { "title": "menu", "href": "#menu" },
+      { "title": "events", "href": "#events" },
+      { "title": "Latest updates", "href": "#Latest_updates" },
+      { "title": "FAQ", "href": "#faq" },
+      { "title": "Come visit us", "href": "#contact" }
     ]
   },
   "menuSections": {
@@ -156,18 +149,9 @@
       ]
     }
   },
-  "hero14": {
-    "title": "Describe the screen. Ship the block.",
-    "description": "Turn a plain-language brief into a production-ready block you can copy into your app.",
-    "imageAlt": "A pastel wildflower meadow at golden hour",
-    "primaryCta": "Browse Blocks",
-    "secondaryCta": "How It Works"
-  },
   "hero": {
-    "eyebrow": "Fresh flavors, warm welcome",
-    "headline": "Great food, made to share",
+    "headline": "Our Minimalist Approach to Ingredients",
     "subheading": "Cooked fresh every day, with honest ingredients and a warm table waiting for you.",
-    "primaryCta": "Book table",
-    "secondaryCta": "Our menu"
+    "primaryCta": "Our menu"
   }
 }

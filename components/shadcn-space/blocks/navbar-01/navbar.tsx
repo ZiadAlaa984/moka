@@ -20,7 +20,8 @@ const LANGUAGES = [
 ] as const;
 
 const CollaborateButton = ({ text, className }: { text: string; className?: string }) => (
-  <Button
+  <a  href="https://wa.me/201225747823">
+    <Button
     className={cn(
       "relative text-sm font-medium rounded-full h-10 p-1 ps-4 pe-12 group transition-all duration-500 hover:ps-12 hover:pe-4 w-fit overflow-hidden hover:bg-primary/80",
       className
@@ -34,6 +35,7 @@ const CollaborateButton = ({ text, className }: { text: string; className?: stri
       <ArrowUpRight size={16} className="rtl:-scale-x-100" />
     </div>
   </Button>
+  </a>
 );
 
 const LanguageSwitcher = ({ className }: { className?: string }) => {
@@ -58,7 +60,7 @@ const LanguageSwitcher = ({ className }: { className?: string }) => {
         )}
       >
         <Globe size={16} />
-        <span>{current.code.toUpperCase()}</span>
+        <span>{current.label}</span>
       </DropdownMenuTrigger>
 
       <DropdownMenuContent align="end" className="w-36 mt-2">
@@ -118,7 +120,7 @@ const Navbar = () => {
                 : "bg-transparent border-transparent"
             )}
           >
-            <a href="#">
+            <a href="#hero">
               <Logo />
             </a>
             <div>
@@ -128,7 +130,7 @@ const Navbar = () => {
                     <NavigationMenuItem key={navItem.title}>
                       <NavigationMenuLink
                         href={navItem.href}
-                        className="px-2 lg:px-4 py-2 text-sm font-medium rounded-full text-muted-foreground hover:text-foreground hover:bg-background outline outline-transparent hover:outline-border hover:shadow-xs transition tracking-normal"
+                        className="px-2 lg:px-4 py-2 capitalize text-sm font-medium rounded-full text-muted-foreground hover:text-foreground hover:bg-background outline outline-transparent hover:outline-border hover:shadow-xs transition tracking-normal"
                       >
                         {navItem.title}
                       </NavigationMenuLink>
