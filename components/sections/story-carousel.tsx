@@ -4,6 +4,7 @@ import * as React from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { ChevronLeft, ChevronRight } from "lucide-react"
+import { useLocale, useTranslations } from "next-intl"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -14,37 +15,21 @@ import {
 } from "@/components/ui/carousel"
 
 /* -------------------------------------------------------------------------- */
-/*  DATA – edit everything here                                               */
+/*  NON-TRANSLATABLE CONFIG – images, href                                    */
 /* -------------------------------------------------------------------------- */
 
-const STORY = {
-  eyebrow: "Crafting with love - Since 2001",
-  title: "Bold flavours, local ingredients, crafted with love",
-  button: { label: "Our story", href: "/about" },
+const STORY_CONFIG = {
+  button: { href: "/about" },
 }
 
-type Slide = {
-  label: string
+type SlideConfig = {
   image: string
-  alt: string
 }
 
-const SLIDES: Slide[] = [
-  {
-    label: "Fresh ingredients for your plate",
-    image: "https://framerusercontent.com/images/pdPOZsZdYgE86u2b26GVhpigkzc.jpg",
-    alt: "Crates of fresh vegetables held by a chef",
-  },
-  {
-    label: "Meet the people behind the plates",
-    image: "https://framerusercontent.com/images/mMZrigKmzjJkiRsRq3fBSweroo.jpg",
-    alt: "Three smiling restaurant employees",
-  },
-  {
-    label: "Your bite experience",
-    image: "https://framerusercontent.com/images/TAjYjeNoUZUaHMBStsvcJfascM.jpg",
-    alt: "Guests sharing food around a table",
-  },
+const SLIDES_CONFIG: SlideConfig[] = [
+  { image: "https://framerusercontent.com/images/pdPOZsZdYgE86u2b26GVhpigkzc.jpg" },
+  { image: "https://framerusercontent.com/images/mMZrigKmzjJkiRsRq3fBSweroo.jpg" },
+  { image: "https://framerusercontent.com/images/TAjYjeNoUZUaHMBStsvcJfascM.jpg" },
 ]
 
 // Slides repeat this pattern (image size + vertical offset)
@@ -54,15 +39,30 @@ const STAGGER = [
   { image: "h-[320px] sm:h-[390px]", offset: "pt-20" },
 ]
 
-// Repeated once so the loop has enough slides on wide screens.
-// Keep this a multiple of STAGGER.length so the pattern stays consistent.
-const LOOPED_SLIDES = [...SLIDES, ...SLIDES]
-
 /* -------------------------------------------------------------------------- */
 /*  COMPONENT                                                                 */
 /* -------------------------------------------------------------------------- */
 
+type SlideCopy = {
+  label: string
+  alt: string
+}
+
 export function StoryCarousel() {
+  const t = useTranslations("story")
+  const locale = useLocale()
+  const isRtl = locale === "ar"
+
+  const slidesCopy = t.raw("slides") as SlideCopy[]
+  const slides = SLIDES_CONFIG.map((config, i) => ({
+    ...config,
+    ...slidesCopy[i],
+  }))
+
+  // Repeated once so the loop has enough slides on wide screens.
+  // Keep this a multiple of STAGGER.length so the pattern stays consistent.
+  const loopedSlides = [...slides, ...slides]
+
   const [api, setApi] = React.useState<CarouselApi>()
 
   return (
@@ -70,33 +70,41 @@ export function StoryCarousel() {
       {/* Header */}
       <div className="mx-auto mb-12 flex w-full max-w-4xl flex-col gap-6 px-4 md:flex-row md:items-end md:justify-between">
         <div className="max-w-xl">
-          <p className="mb-3 font-mono text-xs uppercase tracking-wide text-primary">
-            {STORY.eyebrow}
+          <p className="mb-3  text-xs uppercase tracking-wide text-primary">
+            {t("eyebrow")}
           </p>
           <h2 className="text-balance text-4xl font-light leading-[1.05] tracking-tight sm:text-6xl">
-            {STORY.title}
+            {t("title")}
           </h2>
-          <Button  size="lg" className="mt-6 rounded-full">
-            <Link href={STORY.button.href}>{STORY.button.label}</Link>
-          </Button>
+          {/* <Button size="lg" className="mt-6 rounded-full">
+            <Link href={STORY_CONFIG.button.href}>{t("button.label")}</Link>
+          </Button> */}
         </div>
 
         <div className="flex gap-2">
           <Button
             size="icon"
             className="size-8 rounded-full"
-            aria-label="Previous slide"
+            aria-label={t("prevSlide")}
             onClick={() => api?.scrollPrev()}
           >
-            <ChevronLeft className="size-4" />
+            {isRtl ? (
+              <ChevronRight className="size-4" />
+            ) : (
+              <ChevronLeft className="size-4" />
+            )}
           </Button>
           <Button
             size="icon"
             className="size-8 rounded-full"
-            aria-label="Next slide"
+            aria-label={t("nextSlide")}
             onClick={() => api?.scrollNext()}
           >
-            <ChevronRight className="size-4" />
+            {isRtl ? (
+              <ChevronLeft className="size-4" />
+            ) : (
+              <ChevronRight className="size-4" />
+            )}
           </Button>
         </div>
       </div>
@@ -104,11 +112,12 @@ export function StoryCarousel() {
       {/* Carousel */}
       <Carousel
         setApi={setApi}
-        opts={{ loop: true, align: "center" }}
+        opts={{ loop: true, align: "center", direction: isRtl ? "rtl" : "ltr" }}
         className="w-full"
+        dir={isRtl ? "rtl" : "ltr"}
       >
         <CarouselContent className="items-start">
-          {LOOPED_SLIDES.map((slide, i) => {
+          {loopedSlides.map((slide, i) => {
             const style = STAGGER[i % STAGGER.length]
             return (
               <CarouselItem
@@ -116,7 +125,7 @@ export function StoryCarousel() {
                 className="basis-[85%] sm:basis-[420px]"
               >
                 <div className={style.offset}>
-                  <p className="mb-2 px-5 font-mono text-[10px] uppercase tracking-wide text-primary">
+                  <p className="mb-2 px-5   uppercase tracking-wide text-primary">
                     {slide.label}
                   </p>
                   <div

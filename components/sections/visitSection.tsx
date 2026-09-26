@@ -1,44 +1,29 @@
+"use client"
+
 import Image from "next/image"
 import Link from "next/link"
+import { useTranslations } from "next-intl"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 
 /* -------------------------------------------------------------------------- */
-/*  DATA – edit everything here                                               */
+/*  NON-TRANSLATABLE CONFIG – links, image src, address used for the map      */
 /* -------------------------------------------------------------------------- */
 
-const VISIT = {
-  eyebrow: "Come visit us",
-  title: "Come grab a Plate",
-  description:
-    "Bite is about simple pleasures — good food, warm space, and moments worth slowing down for.",
-
-bookTable: {
-  label: "Contact Us",
-  href: "https://wa.me/201225747823",
-},  googleMaps: {
-    label: "Google maps",
+const VISIT_CONFIG = {
+  bookTable: {
+    href: "https://wa.me/201225747823",
+  },
+  googleMaps: {
     href: "https://maps.app.goo.gl/oSYbrFuXUa6PdZk4A",
   },
-
   image: {
     src: "https://framerusercontent.com/images/b6cJJHVpEDVD3V53QxItatc9a8.png",
-    alt: "Grilled halloumi and quinoa bowl",
   },
-
-  hours: {
-    title: "Opening hours",
-    rows: [
-      { days: "Mon–Fri", time: "8:00 – 22:00" },
-      { days: "Sat–Sun", time: "9:00 – 23:00" },
-    ],
-  },
-
   location: {
-    title: "Located at",
+    // Kept in code since it's used to build the map embed URL directly.
     address: "Pohjoisesplanadi 10, Helsinki",
-    buttonLabel: "Open in Maps",
     href: "https://maps.app.goo.gl/oSYbrFuXUa6PdZk4A",
   },
 }
@@ -46,10 +31,6 @@ bookTable: {
 /* -------------------------------------------------------------------------- */
 /*  COMPONENT                                                                 */
 /* -------------------------------------------------------------------------- */
-
-const mapEmbedSrc = `https://maps.google.com/maps?q=${encodeURIComponent(
-  VISIT.location.address
-)}&z=15&output=embed`
 
 // Small floating card used on top of both the image and the map
 function FloatingCard({
@@ -76,6 +57,17 @@ function FloatingCard({
 }
 
 export function VisitSection() {
+  const t = useTranslations("visit")
+
+  const mapEmbedSrc = `https://maps.google.com/maps?q=${encodeURIComponent(
+    VISIT_CONFIG.location.address
+  )}&z=15&output=embed`
+
+  const hourRows = [
+    { key: "weekdays" as const },
+    { key: "weekend" as const },
+  ]
+
   return (
     <section className="mx-auto w-full max-w-6xl px-4 py-16">
       {/* Header */}
@@ -84,22 +76,28 @@ export function VisitSection() {
           variant="secondary"
           className="mb-3 rounded-md font-mono text-xs uppercase tracking-wide"
         >
-          {VISIT.eyebrow}
+          {t("eyebrow")}
         </Badge>
 
         <h2 className="text-3xl font-medium tracking-tight sm:text-4xl">
-          {VISIT.title}
+          {t("title")}
         </h2>
 
-        <p className="mt-4 text-muted-foreground">{VISIT.description}</p>
+        <p className="mt-4 text-muted-foreground">{t("description")}</p>
 
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Button  size="lg" className="rounded-full">
-            <Link href={VISIT.bookTable.href}>{VISIT.bookTable.label}</Link>
+          <Button size="lg" className="rounded-full">
+            <Link href={VISIT_CONFIG.bookTable.href}>
+              {t("bookTable.label")}
+            </Link>
           </Button>
-          <Button  variant="outline" size="lg" className="rounded-full">
-            <a href={VISIT.googleMaps.href} target="_blank" rel="noreferrer">
-              {VISIT.googleMaps.label}
+          <Button variant="outline" size="lg" className="rounded-full">
+            <a
+              href={VISIT_CONFIG.googleMaps.href}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {t("googleMaps.label")}
             </a>
           </Button>
         </div>
@@ -110,19 +108,21 @@ export function VisitSection() {
         {/* Image card */}
         <div className="relative h-[440px] overflow-hidden rounded-3xl border bg-muted lg:h-[660px]">
           <Image
-            src={VISIT.image.src}
-            alt={VISIT.image.alt}
+            src={VISIT_CONFIG.image.src}
+            alt={t("image.alt")}
             fill
             sizes="(min-width: 1024px) 66vw, 100vw"
             className="object-cover"
           />
 
-          <FloatingCard title={VISIT.hours.title}>
+          <FloatingCard title={t("hours.title")}>
             <dl className="space-y-0.5">
-              {VISIT.hours.rows.map((row) => (
-                <div key={row.days} className="flex justify-center gap-1.5">
-                  <dt className="font-medium">{row.days}:</dt>
-                  <dd className="text-muted-foreground">{row.time}</dd>
+              {hourRows.map(({ key }) => (
+                <div key={key} className="flex justify-center gap-1.5">
+                  <dt className="font-medium">{t(`hours.rows.${key}.days`)}:</dt>
+                  <dd className="text-muted-foreground">
+                    {t(`hours.rows.${key}.time`)}
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -132,18 +132,18 @@ export function VisitSection() {
         {/* Map card */}
         <div className="relative h-[440px] overflow-hidden rounded-3xl border bg-muted lg:h-[660px]">
           <iframe
-            title={`Map of ${VISIT.location.address}`}
+            title={`Map of ${VISIT_CONFIG.location.address}`}
             src={mapEmbedSrc}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             className="size-full border-0"
           />
 
-          <FloatingCard title={VISIT.location.title}>
-            <p className="mb-4">{VISIT.location.address}</p>
-            <Button  variant="outline" className="rounded-full">
-              <a href={VISIT.location.href} target="_blank" rel="noreferrer">
-                {VISIT.location.buttonLabel}
+          <FloatingCard title={t("location.title")}>
+            <p className="mb-4">{t("location.address")}</p>
+            <Button variant="outline" className="rounded-full">
+              <a href={VISIT_CONFIG.location.href} target="_blank" rel="noreferrer">
+                {t("location.buttonLabel")}
               </a>
             </Button>
           </FloatingCard>

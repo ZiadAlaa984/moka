@@ -3,37 +3,18 @@
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronDown, HelpCircle } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useId, useState } from "react";
 
-const faqs = [
-  {
-    question: "How do I get started?",
-    answer:
-      "Simply install the library using npm or yarn, import the components you need, and start building amazing interfaces!",
-  },
-  {
-    question: "Is this library free to use?",
-    answer:
-      "Yes, the library is completely free and open source. You can use it in both personal and commercial projects.",
-  },
-  {
-    question: "Can I customize the animations?",
-    answer:
-      "Absolutely! All components are fully customizable. You can modify colors, durations, easing functions, and more.",
-  },
-  {
-    question: "Does it work with Next.js?",
-    answer:
-      "Yes, all components are fully compatible with Next.js, including both App Router and Pages Router.",
-  },
-  {
-    question: "Is TypeScript supported?",
-    answer:
-      "Yes! The entire library is written in TypeScript and includes comprehensive type definitions.",
-  },
-];
+type FaqItem = {
+  question: string;
+  answer: string;
+};
 
 export function FAQSection() {
+  const t = useTranslations("faq");
+  const faqs = t.raw("items") as FaqItem[];
+
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const shouldReduceMotion = useReducedMotion();
   const baseId = useId();
@@ -44,7 +25,7 @@ export function FAQSection() {
         <motion.div
           initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-                animate={shouldReduceMotion ? { opacity: 1, y: 0 } : undefined}
+          animate={shouldReduceMotion ? { opacity: 1, y: 0 } : undefined}
           viewport={{ once: true }}
           transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.6 }}
           className="mb-12 text-center"
@@ -64,10 +45,10 @@ export function FAQSection() {
             />
           </motion.div>
           <h2 className="mb-4 text-3xl font-bold sm:text-4xl md:text-5xl">
-            Frequently Asked Questions
+            {t("title")}
           </h2>
           <p className="text-sm text-muted-foreground sm:text-base md:text-lg">
-            Everything you need to know about our library
+            {t("subtitle")}
           </p>
         </motion.div>
 

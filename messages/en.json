@@ -153,5 +153,198 @@
     "headline": "Our Minimalist Approach to Ingredients",
     "subheading": "Cooked fresh every day, with honest ingredients and a warm table waiting for you.",
     "primaryCta": "Our menu"
+  },
+
+    "footer": {
+      "description": "Empowering businesses with innovative solutions. Let's create something amazing together.",
+      "sections": {
+        "sitemap": {
+          "title": "Sitemap",
+          "links": {
+            "contactUs": "Contact us",
+            "aboutUs": "About us",
+            "work": "Work",
+            "services": "Services",
+            "pricing": "Pricing"
+          }
+        },
+        "otherPages": {
+          "title": "Other Pages",
+          "links": {
+            "error404": "Error 404",
+            "termsConditions": "Terms & Conditions",
+            "privacyPolicy": "Privacy Policy"
+          }
+        }
+      },
+      "contact": {
+        "title": "Contact Details",
+        "address": "81 Rivington Street London EC2A 3AY",
+        "email": "hello@shadcnspace.com",
+        "phone": "0105 192 3556"
+      },
+      "copyright": "©2026 Shadcn Space. All Rights Reserved"
+    },
+      "visit": {
+      "eyebrow": "Come visit us",
+      "title": "Come grab a Plate",
+      "description": "Bite is about simple pleasures — good food, warm space, and moments worth slowing down for.",
+      "bookTable": {
+        "label": "Contact Us"
+      },
+      "googleMaps": {
+        "label": "Google maps"
+      },
+      "image": {
+        "alt": "Grilled halloumi and quinoa bowl"
+      },
+      "hours": {
+        "title": "Opening hours",
+        "rows": {
+          "weekdays": { "days": "Mon–Fri", "time": "8:00 – 22:00" },
+          "weekend": { "days": "Sat–Sun", "time": "9:00 – 23:00" }
+        }
+      },
+      "location": {
+        "title": "Located at",
+        "address": "Pohjoisesplanadi 10, Helsinki",
+        "buttonLabel": "Open in Maps"
+      }
+    },
+     "faq": {
+      "title": "Frequently Asked Questions",
+      "subtitle": "Everything you need to know about our library",
+      "items": [
+        {
+          "question": "How do I get started?",
+          "answer": "Simply install the library using npm or yarn, import the components you need, and start building amazing interfaces!"
+        },
+        {
+          "question": "Is this library free to use?",
+          "answer": "Yes, the library is completely free and open source. You can use it in both personal and commercial projects."
+        },
+        {
+          "question": "Can I customize the animations?",
+          "answer": "Absolutely! All components are fully customizable. You can modify colors, durations, easing functions, and more."
+        },
+        {
+          "question": "Does it work with Next.js?",
+          "answer": "Yes, all components are fully compatible with Next.js, including both App Router and Pages Router."
+        },
+        {
+          "question": "Is TypeScript supported?",
+          "answer": "Yes! The entire library is written in TypeScript and includes comprehensive type definitions."
+        }
+      ]
+},
+    "blog": {
+      "title": "Latest updates from Plate",
+      "description": "Discover insights, tips, and ways to boost your life and nutrition — making healthier life, one plate at time.",
+      "allPosts": { "label": "All posts" },
+      "posts": [
+        {
+          "title": "Our Minimalist Approach to Ingredients",
+          "alt": "Salad bowl with flaky salt being sprinkled on top"
+        },
+        {
+          "title": "The Bite Guide to Comfort Food",
+          "alt": "Steaming bowl of creamy risotto with lavender"
+        },
+        {
+          "title": "Behind the Counter: A Day in the Life at Bite",
+          "alt": "Barista pouring milk into a row of coffee cups"
+        }
+      ]
+    },
+      "story": {
+      "eyebrow": "Crafting with love - Since 2001",
+      "title": "Bold flavours, local ingredients, crafted with love",
+      "button": { "label": "Our story" },
+      "prevSlide": "Previous slide",
+      "nextSlide": "Next slide",
+      "slides": [
+        { "label": "Fresh ingredients for your plate", "alt": "Crates of fresh vegetables held by a chef" },
+        { "label": "Meet the people behind the plates", "alt": "Three smiling restaurant employees" },
+        { "label": "Your bite experience", "alt": "Guests sharing food around a table" }
+      ]
+    },
+    "notFound": {
+      "title": "Page not found",
+      "description": "The page you're looking for doesn't exist or may have been moved.",
+      "backHome": "Back to home"
+    },
+    "terms": {
+      "title": "Terms & Conditions",
+      "updated": "Last updated: {date}",
+      "intro": "Please read these terms and conditions carefully before using our service. By accessing or using the service, you agree to be bound by these terms.",
+      "sections": [
+        {
+          "heading": "1. Acceptance of Terms",
+          "body": "By accessing and using this website, you accept and agree to be bound by the terms and provisions of this agreement. If you do not agree to these terms, please do not use our service."
+        },
+        {
+          "heading": "2. Use of Service",
+          "body": "You agree to use our service only for lawful purposes and in a way that does not infringe the rights of, restrict, or inhibit anyone else's use of the service."
+        },
+        {
+          "heading": "3. Orders & Payments",
+          "body": "All orders placed through our service are subject to acceptance and availability. Prices are listed in the applicable currency and may change without prior notice."
+        },
+        {
+          "heading": "4. Intellectual Property",
+          "body": "All content on this website, including text, graphics, logos, and images, is the property of the company and protected by applicable intellectual property laws."
+        },
+        {
+          "heading": "5. Limitation of Liability",
+          "body": "We shall not be liable for any indirect, incidental, special, or consequential damages arising out of or in connection with your use of the service."
+        },
+        {
+          "heading": "6. Changes to Terms",
+          "body": "We reserve the right to modify these terms at any time. Continued use of the service after changes constitutes acceptance of the new terms."
+        },
+        {
+          "heading": "7. Contact Us",
+          "body": "If you have any questions about these Terms & Conditions, please contact us through the details provided on our contact page."
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "updated": "Last updated: {date}",
+      "intro": "Your privacy is important to us. This policy explains what information we collect, how we use it, and the choices you have.",
+      "sections": [
+        {
+          "heading": "1. Information We Collect",
+          "body": "We may collect personal information such as your name, email address, phone number, and payment details when you use our service or make a reservation/order."
+        },
+        {
+          "heading": "2. How We Use Your Information",
+          "body": "We use the information we collect to provide and improve our service, process transactions, communicate with you, and comply with legal obligations."
+        },
+        {
+          "heading": "3. Cookies",
+          "body": "We use cookies and similar technologies to enhance your experience, analyze site usage, and assist in our marketing efforts. You can control cookies through your browser settings."
+        },
+        {
+          "heading": "4. Sharing of Information",
+          "body": "We do not sell your personal information. We may share it with trusted third parties who assist us in operating our service, subject to confidentiality obligations."
+        },
+        {
+          "heading": "5. Data Security",
+          "body": "We implement reasonable technical and organizational measures to protect your personal information from unauthorized access, alteration, or disclosure."
+        },
+        {
+          "heading": "6. Your Rights",
+          "body": "Depending on your location, you may have the right to access, correct, delete, or restrict the use of your personal information. Contact us to exercise these rights."
+        },
+        {
+          "heading": "7. Changes to This Policy",
+          "body": "We may update this Privacy Policy from time to time. We encourage you to review this page periodically for the latest information."
+        },
+        {
+          "heading": "8. Contact Us",
+          "body": "If you have any questions about this Privacy Policy, please contact us through the details provided on our contact page."
+        }
+      ]
+    }
   }
-}

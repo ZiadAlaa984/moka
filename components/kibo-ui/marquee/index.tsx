@@ -9,6 +9,7 @@ export type MarqueeProps = HTMLAttributes<HTMLDivElement>;
 
 export const Marquee = ({ className, ...props }: MarqueeProps) => (
   <div
+    dir="ltr"
     className={cn("relative w-full overflow-hidden", className)}
     {...props}
   />

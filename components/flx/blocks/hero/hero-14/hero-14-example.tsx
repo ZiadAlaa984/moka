@@ -18,7 +18,7 @@ const values = {
   primaryCTA: {
     ctaEnabled: true,
     text: t("primaryCta"),
-    link: "",
+    link: "#menu",
     size: "default",
   },
 } satisfies Hero14Props

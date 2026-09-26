@@ -1,79 +1,88 @@
+"use client"
+
 import Image from "next/image"
 import Link from "next/link"
+import { useLocale, useTranslations } from "next-intl"
 
 import { Button } from "@/components/ui/button"
 
 /* -------------------------------------------------------------------------- */
-/*  DATA – edit everything here                                               */
+/*  NON-TRANSLATABLE CONFIG – hrefs, dates, images                            */
 /* -------------------------------------------------------------------------- */
 
-const BLOG = {
-  title: "Latest updates from Plate",
-  description:
-    "Discover insights, tips, and ways to boost your life and nutrition — making healthier life, one plate at time.",
-  allPosts: { label: "All posts", href: "/blog" },
+const BLOG_CONFIG = {
+  allPosts: { href: "/blog" },
 }
 
-type Post = {
-  title: string
+type PostConfig = {
   date: string // ISO format: YYYY-MM-DD
   href: string
   image: string
-  alt: string
 }
 
-const POSTS: Post[] = [
+const POSTS_CONFIG: PostConfig[] = [
   {
-    title: "Our Minimalist Approach to Ingredients",
     date: "2026-01-31",
     href: "/blog/our-minimalist-approach-to-seasonal-ingredients",
-    image: "https://framerusercontent.com/images/lJHMnr43Aq8VBi75xMAPfACoTDU.png?scale-down-to=2048&width=2912&height=1632", // replace with your own image
-    alt: "Salad bowl with flaky salt being sprinkled on top",
+    image:
+      "https://framerusercontent.com/images/lJHMnr43Aq8VBi75xMAPfACoTDU.png?scale-down-to=2048&width=2912&height=1632",
   },
   {
-    title: "The Bite Guide to Comfort Food",
     date: "2026-01-22",
     href: "/blog/the-bite-guide-to-comfort-food-modernized",
-    image: "https://framerusercontent.com/images/f8cGyIEl8JcV5NwGEZRUlF3qKes.png?scale-down-to=2048&width=2912&height=1632", // replace with your own image
-    alt: "Steaming bowl of creamy risotto with lavender",
+    image:
+      "https://framerusercontent.com/images/f8cGyIEl8JcV5NwGEZRUlF3qKes.png?scale-down-to=2048&width=2912&height=1632",
   },
   {
-    title: "Behind the Counter: A Day in the Life at Bite",
     date: "2025-12-19",
     href: "/blog/behind-the-counter-a-day-in-the-life-at-bite",
-    image: "https://framerusercontent.com/images/LQa39PUuaODTU70ErzZZB7qWsQ.png?scale-down-to=2048&width=2912&height=1632", // replace with your own image
-    alt: "Barista pouring milk into a row of coffee cups",
+    image:
+      "https://framerusercontent.com/images/LQa39PUuaODTU70ErzZZB7qWsQ.png?scale-down-to=2048&width=2912&height=1632",
   },
 ]
+
+type PostCopy = {
+  title: string
+  alt: string
+}
 
 /* -------------------------------------------------------------------------- */
 /*  COMPONENT                                                                 */
 /* -------------------------------------------------------------------------- */
 
-const formatDate = (iso: string) =>
-  new Intl.DateTimeFormat("en-US", {
-    month: "short",
-    day: "2-digit",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(iso))
-
 export function BlogSection() {
+  const t = useTranslations("blog")
+  const locale = useLocale()
+  const postsCopy = t.raw("posts") as PostCopy[]
+
+  const formatDate = (iso: string) =>
+    new Intl.DateTimeFormat(locale, {
+      month: "short",
+      day: "2-digit",
+      year: "numeric",
+      timeZone: "UTC",
+    }).format(new Date(iso))
+
+  const posts = POSTS_CONFIG.map((config, i) => ({
+    ...config,
+    ...postsCopy[i],
+  }))
+
   return (
-    <section className="mx-auto w-full max-w-6xl px-4 py-16">
+    <section id="Latest_updates" className="mx-auto w-full max-w-6xl px-4 py-16">
       {/* Header */}
       <div className="mb-10 grid gap-4 md:grid-cols-2 md:items-start">
         <h2 className="text-3xl font-medium tracking-tight sm:text-4xl">
-          {BLOG.title}
+          {t("title")}
         </h2>
         <p className="max-w-md text-sm text-muted-foreground">
-          {BLOG.description}
+          {t("description")}
         </p>
       </div>
 
       {/* Posts */}
       <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {POSTS.map((post) => (
+        {posts.map((post) => (
           <li key={post.href}>
             <Link
               href={post.href}
@@ -106,11 +115,11 @@ export function BlogSection() {
       </ul>
 
       {/* CTA */}
-      <div className="mt-12 flex justify-center">
-        <Button  size="lg" className="rounded-full">
-          <Link href={BLOG.allPosts.href}>{BLOG.allPosts.label}</Link>
+      {/* <div className="mt-12 flex justify-center">
+        <Button size="lg" className="rounded-full">
+          <Link href={BLOG_CONFIG.allPosts.href}>{t("allPosts.label")}</Link>
         </Button>
-      </div>
+      </div> */}
     </section>
   )
 }

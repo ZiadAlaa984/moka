@@ -174,5 +174,9 @@
   ::-webkit-scrollbar-corner {
     background: transparent;
   }
+  :root {
+  --header-offset: 88px; /* keep in sync with HEADER_OFFSET in Navbar */
+}
+
 
 }

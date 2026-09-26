@@ -1,3 +1,6 @@
+"use client";
+
+import { useTranslations } from "next-intl";
 import Logo from "@/assets/logo/logo";
 import { Separator } from "@/components/ui/separator";
 
@@ -46,60 +49,31 @@ const InstagramIcon = () => (
   </svg>
 );
 
-type FooterData = {
-  title: string;
-  links: {
-    title: string;
-    href: string;
-  }[];
-};
-
-const footerSections: FooterData[] = [
+// Keys inside your footer.json (en/ar) — hrefs stay in code since they're not translatable content.
+const footerSectionKeys = [
   {
-    title: "Sitemap",
+    key: "sitemap",
     links: [
-      {
-        title: "Contact us",
-        href: "#",
-      },
-      {
-        title: "About us",
-        href: "#",
-      },
-      {
-        title: "Work",
-        href: "#",
-      },
-      {
-        title: "Services",
-        href: "#",
-      },
-      {
-        title: "Pricing",
-        href: "#",
-      },
+      { key: "contactUs", href: "#" },
+      { key: "aboutUs", href: "#" },
+      { key: "work", href: "#" },
+      { key: "services", href: "#" },
+      { key: "pricing", href: "#" },
     ],
   },
   {
-    title: "Other Pages",
+    key: "otherPages",
     links: [
-      {
-        title: "Error 404",
-        href: "#",
-      },
-      {
-        title: "Terms & Conditions",
-        href: "#",
-      },
-      {
-        title: "Privacy Policy",
-        href: "#",
-      },
+  { key: "error404", href: "/this-page-does-not-exist" }, // any bad route to demo it
+      { key: "termsConditions", href: "/terms" },
+      { key: "privacyPolicy", href: "/privacy" },
     ],
   },
 ];
 
 const Footer = () => {
+  const t = useTranslations("footer");
+
   return (
     <footer className="py-10">
       <div className="max-w-7xl xl:px-16 lg:px-8 px-4 mx-auto">
@@ -113,34 +87,21 @@ const Footer = () => {
                 </a>
 
                 <p className="text-base font-normal text-muted-foreground">
-                  Empowering businesses with innovative solutions. Let's create
-                  something amazing together.
+                  {t("description")}
                 </p>
 
                 {/* social links */}
                 <div className="flex items-center gap-4">
-                  <a
-                    href="#"
-                    className="text-muted-foreground hover:text-foreground"
-                  >
+                  <a href="#" className="text-muted-foreground hover:text-foreground">
                     <TwitterIcon />
                   </a>
-                  <a
-                    href="#"
-                    className="text-muted-foreground hover:text-foreground"
-                  >
+                  <a href="#" className="text-muted-foreground hover:text-foreground">
                     <LinkedinIcon />
                   </a>
-                  <a
-                    href="#"
-                    className="text-muted-foreground hover:text-foreground"
-                  >
+                  <a href="#" className="text-muted-foreground hover:text-foreground">
                     <DribbbleIcon />
                   </a>
-                  <a
-                    href="#"
-                    className="text-muted-foreground hover:text-foreground"
-                  >
+                  <a href="#" className="text-muted-foreground hover:text-foreground">
                     <InstagramIcon />
                   </a>
                 </div>
@@ -149,20 +110,20 @@ const Footer = () => {
 
             <div className="col-span-1 lg:block hidden"></div>
 
-            {footerSections.map(({ title, links }, index) => (
-              <div key={index} className="col-span-2">
+            {footerSectionKeys.map(({ key, links }) => (
+              <div key={key} className="col-span-2">
                 <div className="flex flex-col gap-4 animate-in fade-in slide-in-from-bottom-10 duration-1000 delay-100 ease-in-out fill-mode-both">
                   <p className="text-base font-medium text-foreground">
-                    {title}
+                    {t(`sections.${key}.title`)}
                   </p>
                   <ul className="flex flex-col gap-3">
-                    {links.map(({ title, href }) => (
-                      <li key={title}>
+                    {links.map(({ key: linkKey, href }) => (
+                      <li key={linkKey}>
                         <a
                           href={href}
                           className="text-base font-normal text-muted-foreground hover:text-foreground"
                         >
-                          {title}
+                          {t(`sections.${key}.links.${linkKey}`)}
                         </a>
                       </li>
                     ))}
@@ -174,12 +135,12 @@ const Footer = () => {
             <div className="col-span-3">
               <div className="flex flex-col gap-4 animate-in fade-in slide-in-from-bottom-10 duration-1000 delay-100 ease-in-out fill-mode-both">
                 <p className="text-base font-medium text-foreground">
-                  Contact Details
+                  {t("contact.title")}
                 </p>
                 <ul className="flex flex-col gap-3">
                   <li>
                     <p className="text-base font-normal text-muted-foreground">
-                      81 Rivington Street London EC2A 3AY
+                      {t("contact.address")}
                     </p>
                   </li>
                   <li>
@@ -187,7 +148,7 @@ const Footer = () => {
                       href="mailto:contact@example.com"
                       className="text-base font-normal text-muted-foreground hover:text-foreground"
                     >
-                      hello@shadcnspace.com
+                      {t("contact.email")}
                     </a>
                   </li>
                   <li>
@@ -195,7 +156,7 @@ const Footer = () => {
                       href="tel:+01051923556"
                       className="text-base font-normal text-muted-foreground hover:text-foreground"
                     >
-                      0105 192 3556
+                      {t("contact.phone")}
                     </a>
                   </li>
                 </ul>
@@ -204,7 +165,7 @@ const Footer = () => {
           </div>
           <Separator orientation="horizontal" />
           <p className="text-sm font-normal text-muted-foreground text-center animate-in fade-in slide-in-from-bottom-10 duration-1000 delay-100 ease-in-out fill-mode-both">
-            ©2026 Shadcn Space. All Rights Reserved
+            {t("copyright")}
           </p>
         </div>
       </div>

@@ -5,7 +5,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList } from "@/components/ui/navigation-menu";
 import { cn } from "@/lib/utils";
 import { ArrowUpRight, Globe, TextAlignJustify } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
 
@@ -81,10 +81,16 @@ const LanguageSwitcher = ({ className }: { className?: string }) => {
   );
 };
 
+// Height of the fixed header, used both for the spacer below it and the
+// IntersectionObserver's rootMargin so a section counts as "active" right
+// as it clears the header, not only once it's fully in view.
+const HEADER_OFFSET = 88;
+
 const Navbar = () => {
   const t = useTranslations("navbar");
   const [sticky, setSticky] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const [activeHash, setActiveHash] = useState<string>("");
 
   // Pulled straight from messages/{locale}.json -> navbar.items, so adding/renaming
   // a nav link is just editing that array, not this component.
@@ -108,9 +114,57 @@ const Navbar = () => {
     };
   }, [handleScroll, handleResize]);
 
+  // Scrollspy: watch every section referenced by a nav link's hash and mark
+  // whichever one currently crosses the header line as active.
+  const navigationDataRef = useRef(navigationData);
+  navigationDataRef.current = navigationData;
+
+  useEffect(() => {
+    const hashLinks = navigationDataRef.current
+      .map((item) => item.href)
+      .filter((href) => href.startsWith("#"));
+
+    if (hashLinks.length === 0) return;
+
+    const sections = hashLinks
+      .map((href) => document.getElementById(href.slice(1)))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        // Among sections currently intersecting the header line, pick the
+        // one closest to the top so only one link is ever active at a time.
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+
+        if (visible.length > 0) {
+          setActiveHash(`#${visible[0].target.id}`);
+        }
+      },
+      {
+        // Shrinks the viewport by the header height at the top so a section
+        // is only "active" once it's actually visible below the navbar.
+        rootMargin: `-${HEADER_OFFSET}px 0px -60% 0px`,
+        threshold: 0,
+      }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+
+    return () => observer.disconnect();
+  }, [navigationData]);
+
+  const isActive = (href: string) => href.startsWith("#") && href === activeHash;
+
   return (
     <div>
-      <header className="bg-background">
+      {/* Spacer so fixed header doesn't cover the hero/first section */}
+      <div style={{ height: HEADER_OFFSET }} aria-hidden="true" />
+
+      <header className="fixed inset-x-0 top-0 z-50 bg-background">
         <div className="max-w-7xl mx-auto w-full px-4 py-4 sm:px-6">
           <nav
             className={cn(
@@ -130,7 +184,13 @@ const Navbar = () => {
                     <NavigationMenuItem key={navItem.title}>
                       <NavigationMenuLink
                         href={navItem.href}
-                        className="px-2 lg:px-4 py-2 capitalize text-sm font-medium rounded-full text-muted-foreground hover:text-foreground hover:bg-background outline outline-transparent hover:outline-border hover:shadow-xs transition tracking-normal"
+                        aria-current={isActive(navItem.href) ? "true" : undefined}
+                        className={cn(
+                          "px-2 lg:px-4 py-2 capitalize text-sm font-medium rounded-full outline outline-transparent transition tracking-normal",
+                          isActive(navItem.href)
+                            ? "bg-background text-foreground shadow-xs outline-border"
+                            : "text-muted-foreground hover:text-foreground hover:bg-background hover:outline-border hover:shadow-xs"
+                        )}
                       >
                         {navItem.title}
                       </NavigationMenuLink>
@@ -159,7 +219,11 @@ const Navbar = () => {
                   className="w-56 mt-2"
                 >
                   {navigationData.map((item) => (
-                    <DropdownMenuItem key={item.title}>
+                    <DropdownMenuItem
+                      key={item.title}
+                      onClick={() => setIsOpen(false)}
+                      className={cn(isActive(item.href) && "text-primary")}
+                    >
                       <a href={item.href} className="w-full cursor-pointer text-sm font-medium">{item.title}</a>
                     </DropdownMenuItem>
                   ))}
