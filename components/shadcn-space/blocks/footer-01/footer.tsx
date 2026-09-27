@@ -3,6 +3,8 @@
 import { useTranslations } from "next-intl";
 import Logo from "@/assets/logo/logo";
 import { Separator } from "@/components/ui/separator";
+import { FadeIn } from "@/components/fade-in";
+
 
 const TwitterIcon = () => (
   <svg width="20" height="20" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -80,7 +82,7 @@ const Footer = () => {
         <div className="flex flex-col gap-6 sm:gap-12">
           <div className="py-12 grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 lg:grid-cols-12 gap-x-8 gap-y-10 px-6 xl:px-0">
             <div className="col-span-full lg:col-span-4">
-              <div className="flex flex-col gap-6 animate-in fade-in slide-in-from-bottom-10 duration-1000 delay-100 ease-in-out fill-mode-both">
+              <FadeIn className="flex flex-col gap-6">
                 {/* Logo */}
                 <a href="#">
                   <Logo />
@@ -105,14 +107,14 @@ const Footer = () => {
                     <InstagramIcon />
                   </a>
                 </div>
-              </div>
+              </FadeIn>
             </div>
 
             <div className="col-span-1 lg:block hidden"></div>
 
-            {footerSectionKeys.map(({ key, links }) => (
+            {footerSectionKeys.map(({ key, links }, i) => (
               <div key={key} className="col-span-2">
-                <div className="flex flex-col gap-4 animate-in fade-in slide-in-from-bottom-10 duration-1000 delay-100 ease-in-out fill-mode-both">
+                <FadeIn className="flex flex-col gap-4" delay={(i + 1) * 0.08}>
                   <p className="text-base font-medium text-foreground">
                     {t(`sections.${key}.title`)}
                   </p>
@@ -128,12 +130,12 @@ const Footer = () => {
                       </li>
                     ))}
                   </ul>
-                </div>
+                </FadeIn>
               </div>
             ))}
 
             <div className="col-span-3">
-              <div className="flex flex-col gap-4 animate-in fade-in slide-in-from-bottom-10 duration-1000 delay-100 ease-in-out fill-mode-both">
+              <FadeIn className="flex flex-col gap-4" delay={(footerSectionKeys.length + 1) * 0.08}>
                 <p className="text-base font-medium text-foreground">
                   {t("contact.title")}
                 </p>
@@ -160,13 +162,15 @@ const Footer = () => {
                     </a>
                   </li>
                 </ul>
-              </div>
+              </FadeIn>
             </div>
           </div>
           <Separator orientation="horizontal" />
-          <p className="text-sm font-normal text-muted-foreground text-center animate-in fade-in slide-in-from-bottom-10 duration-1000 delay-100 ease-in-out fill-mode-both">
-            {t("copyright")}
-          </p>
+          <FadeIn>
+            <p className="text-sm font-normal text-muted-foreground text-center">
+              {t("copyright")}
+            </p>
+          </FadeIn>
         </div>
       </div>
     </footer>

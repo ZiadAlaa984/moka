@@ -119,7 +119,7 @@ export function DessertsMenu({
             />
             <Badge
               variant="secondary"
-              className="absolute left-5 top-5 rounded-full bg-primary/20 px-3 py-1 font-mono text-xs uppercase tracking-wide text-foreground backdrop-blur-sm hover:bg-primary/20"
+              className="absolute left-5 top-5 rounded-full  px-3 py-1 text-xs uppercase tracking-wide text-foreground backdrop-blur-sm "
             >
               {t("imageLabel")}
             </Badge>

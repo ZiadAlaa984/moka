@@ -7,8 +7,8 @@ import "../globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { cn } from "@/lib/utils";
 import { routing } from "@/i18n/routing";
-import Navbar01 from "../navbar-01/page";
-import FooterPage from "../footer-01/page";
+
+import { SiteLoader } from "@/components/Siteloader";
 
 
 const urbanistHeading = Urbanist({ subsets: ["latin"], variable: "--font-heading" });
@@ -54,9 +54,9 @@ export default async function RootLayout({
       <body>
         <NextIntlClientProvider>
           <ThemeProvider>
-            <Navbar01 />
+              <SiteLoader />
+
             {children}
-            <FooterPage />
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>

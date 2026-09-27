@@ -8,6 +8,7 @@ import { ArrowUpRight, Globe, TextAlignJustify } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
+import { motion, useReducedMotion } from "motion/react";
 
 export type NavigationSection = {
   title: string;
@@ -91,6 +92,7 @@ const Navbar = () => {
   const [sticky, setSticky] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [activeHash, setActiveHash] = useState<string>("");
+  const reduceMotion = useReducedMotion();
 
   // Pulled straight from messages/{locale}.json -> navbar.items, so adding/renaming
   // a nav link is just editing that array, not this component.
@@ -164,7 +166,12 @@ const Navbar = () => {
       {/* Spacer so fixed header doesn't cover the hero/first section */}
       <div style={{ height: HEADER_OFFSET }} aria-hidden="true" />
 
-      <header className="fixed inset-x-0 top-0 z-50 bg-background">
+      <motion.header
+        className="fixed inset-x-0 top-0 z-50 bg-background"
+        initial={reduceMotion ? false : { y: -24, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+      >
         <div className="max-w-7xl mx-auto w-full px-4 py-4 sm:px-6">
           <nav
             className={cn(
@@ -180,22 +187,36 @@ const Navbar = () => {
             <div>
               <NavigationMenu className="max-lg:hidden bg-muted p-0.5 rounded-full">
                 <NavigationMenuList className="flex gap-0">
-                  {navigationData.map((navItem) => (
-                    <NavigationMenuItem key={navItem.title}>
-                      <NavigationMenuLink
-                        href={navItem.href}
-                        aria-current={isActive(navItem.href) ? "true" : undefined}
-                        className={cn(
-                          "px-2 lg:px-4 py-2 capitalize text-sm font-medium rounded-full outline outline-transparent transition tracking-normal",
-                          isActive(navItem.href)
-                            ? "bg-background text-foreground shadow-xs outline-border"
-                            : "text-muted-foreground hover:text-foreground hover:bg-background hover:outline-border hover:shadow-xs"
-                        )}
-                      >
-                        {navItem.title}
-                      </NavigationMenuLink>
-                    </NavigationMenuItem>
-                  ))}
+                  {navigationData.map((navItem) => {
+                    const active = isActive(navItem.href);
+                    return (
+                      <NavigationMenuItem key={navItem.title}>
+                        <NavigationMenuLink
+                          href={navItem.href}
+                          aria-current={active ? "true" : undefined}
+                          className={cn(
+                            "relative px-2 lg:px-4 py-2 capitalize text-sm font-medium rounded-full transition-colors tracking-normal",
+                            active
+                              ? "text-foreground"
+                              : "text-muted-foreground hover:text-foreground"
+                          )}
+                        >
+                          {active && (
+                            <motion.span
+                              layoutId="navbar-active-pill"
+                              className="absolute inset-0 -z-10 rounded-full bg-background shadow-xs outline outline-border"
+                              transition={
+                                reduceMotion
+                                  ? { duration: 0 }
+                                  : { type: "spring", stiffness: 380, damping: 32 }
+                              }
+                            />
+                          )}
+                          {navItem.title}
+                        </NavigationMenuLink>
+                      </NavigationMenuItem>
+                    );
+                  })}
                 </NavigationMenuList>
               </NavigationMenu>
             </div>
@@ -232,7 +253,7 @@ const Navbar = () => {
             </div>
           </nav>
         </div>
-      </header>
+      </motion.header>
     </div>
   );
 };

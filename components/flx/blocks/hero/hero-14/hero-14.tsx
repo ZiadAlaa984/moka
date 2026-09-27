@@ -182,7 +182,7 @@ export function Hero14({
   const titleElement = title && (
     <h1
       className={cn(
-        'text-foreground font-semibold tracking-tight text-balance',
+        'text-foreground font-semibold  tracking-tight text-balance',
         vs.title,
       )}
     >
@@ -237,7 +237,7 @@ const mediaElement = image && (
   )
 
   return (
-    <section id='hero' className="bg-background relative isolate w-full overflow-hidden">
+    <section id='hero' className="bg-background  relative isolate w-full overflow-hidden">
       <motion.div
         className={cn(
           'relative z-10 mx-auto flex max-w-6xl flex-col items-center px-6',
