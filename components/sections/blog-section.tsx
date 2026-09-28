@@ -69,7 +69,7 @@ export function BlogSection() {
   }))
 
   return (
-    <section id="Latest_updates" className="mx-auto w-full max-w-6xl px-4 py-16">
+    <section id="Latest_updates" className="mx-auto w-full max-w-6xl ">
       {/* Header */}
       <div className="mb-10 grid gap-4 md:grid-cols-2 md:items-start">
         <h2 className="text-3xl font-medium tracking-tight sm:text-4xl">
@@ -84,8 +84,8 @@ export function BlogSection() {
       <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {posts.map((post) => (
           <li key={post.href}>
-            <Link
-              href={post.href}
+            <div
+             
               className="group block rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
             >
               <div className="relative aspect-square overflow-hidden rounded-3xl border bg-muted">
@@ -109,7 +109,7 @@ export function BlogSection() {
                   {post.title}
                 </h3>
               </div>
-            </Link>
+            </div>
           </li>
         ))}
       </ul>

@@ -66,7 +66,7 @@ export function StoryCarousel() {
   const [api, setApi] = React.useState<CarouselApi>()
 
   return (
-    <section className="w-full overflow-hidden py-16">
+    <section id="events" className="w-full overflow-hidden pb-16">
       {/* Header */}
       <div className="mx-auto mb-12 flex w-full max-w-4xl flex-col gap-6 px-4 md:flex-row md:items-end md:justify-between">
         <div className="max-w-xl">

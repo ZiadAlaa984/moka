@@ -20,7 +20,7 @@ export function FAQSection() {
   const baseId = useId();
 
   return (
-    <div className="w-full px-4 py-16">
+    <section id="faq" className="w-full">
       <div className="mx-auto max-w-4xl">
         <motion.div
           initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
@@ -117,6 +117,6 @@ export function FAQSection() {
           })}
         </div>
       </div>
-    </div>
+    </section>
   );
 }

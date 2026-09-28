@@ -237,7 +237,7 @@ const mediaElement = image && (
   )
 
   return (
-    <section id='hero' className="bg-background  relative isolate w-full overflow-hidden">
+    <section id='hero' className="bg-background  pt-0 relative isolate w-full overflow-hidden">
       <motion.div
         className={cn(
           'relative z-10 mx-auto flex max-w-6xl flex-col items-center px-6',

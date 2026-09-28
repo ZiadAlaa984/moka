@@ -70,19 +70,18 @@ function DietIcon({ tag }: { tag: DietTag }) {
 }
 
 export type DessertsMenuProps = {
-  /** Key into messages' "menuSections" namespace, e.g. "starters", "mains", "desserts". */
   sectionKey: string
-  /** Which side the image card appears on. Defaults to "left". */
   imagePosition?: "left" | "right"
-  /** Optional override so the component isn't locked to the messages array — pass your own list if needed. */
+  /** Static image URL for this section's image card. */
+  imageSrc: string
   items?: MenuItem[]
   className?: string
 }
-
 export function DessertsMenu({
   sectionKey,
   imagePosition = "left",
   items,
+  imageSrc,
   className,
 }: DessertsMenuProps) {
   const t = useTranslations(`menuSections.${sectionKey}`)
@@ -110,7 +109,7 @@ export function DessertsMenu({
             )}
           >
             <Image
-              src={SECTION_IMAGE_SRC}
+              src={imageSrc}
               alt={t("imageAlt")}
               fill
               priority

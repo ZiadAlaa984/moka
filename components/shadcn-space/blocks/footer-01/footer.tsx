@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import Logo from "@/assets/logo/logo";
 import { Separator } from "@/components/ui/separator";
 import { FadeIn } from "@/components/fade-in";
+import Link from "next/link";
 
 
 const TwitterIcon = () => (
@@ -56,17 +57,16 @@ const footerSectionKeys = [
   {
     key: "sitemap",
     links: [
-      { key: "contactUs", href: "#" },
-      { key: "aboutUs", href: "#" },
-      { key: "work", href: "#" },
-      { key: "services", href: "#" },
-      { key: "pricing", href: "#" },
+      { key: "menu", href: "#menu" },
+      { key: "events", href: "#events" },
+      { key: "latestUpdates", href: "#Latest_updates" },
+      { key: "faq", href: "#faq" },
+      { key: "visitUs", href: "#contact" },
     ],
   },
   {
     key: "otherPages",
     links: [
-  { key: "error404", href: "/this-page-does-not-exist" }, // any bad route to demo it
       { key: "termsConditions", href: "/terms" },
       { key: "privacyPolicy", href: "/privacy" },
     ],
@@ -168,7 +168,7 @@ const Footer = () => {
           <Separator orientation="horizontal" />
           <FadeIn>
             <p className="text-sm font-normal text-muted-foreground text-center">
-              {t("copyright")}
+             Created by <Link className="hover:underline font-semibold capitalize" href="https://ziad-alaa.vercel.app/" target="_blank">ziad alaa </Link>
             </p>
           </FadeIn>
         </div>

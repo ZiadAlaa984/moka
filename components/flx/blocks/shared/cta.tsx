@@ -54,7 +54,7 @@ export function Cta({
   return (
     <a
       href={cta.link}
-      target="_blank"
+      // target="_blank"
       rel="noopener noreferrer"
       aria-label={cta?.text}
       className={cn(

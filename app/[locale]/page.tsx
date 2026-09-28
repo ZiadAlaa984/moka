@@ -12,11 +12,36 @@ import FooterPage from "./footer-01/page"
 // Add or remove sections here — each "key" must match an entry under
 // messages/{locale}.json -> menuSections.{key}
 const MENU_SECTIONS = [
-  { key: "starters", imagePosition: "left" },
-  { key: "mains", imagePosition: "right" },
-  { key: "sides", imagePosition: "left" },
-  { key: "desserts", imagePosition: "right" },
-  { key: "drinks", imagePosition: "left" },
+  {
+    key: "starters",
+    imagePosition: "left",
+    imageSrc:
+      "https://framerusercontent.com/images/SbzzoIWmnBo4ySzw2xqln0kQFk.jpg?width=678&height=820",
+  },
+  {
+    key: "mains",
+    imagePosition: "right",
+    imageSrc:
+      "https://framerusercontent.com/images/kuzS5CcY8tERg2J7zLZIhI1cIE.jpg?width=678&height=820",
+  },
+  {
+    key: "sides",
+    imagePosition: "left",
+    imageSrc:
+      "https://framerusercontent.com/images/nYHIHNr1MmQNqlOebRjjxF17A.jpg?width=678&height=820",
+  },
+  {
+    key: "desserts",
+    imagePosition: "right",
+    imageSrc:
+      "https://framerusercontent.com/images/kP1MQngBtVbUXlBUbnbOQ0ASgs.jpg?width=678&height=820",
+  },
+  {
+    key: "drinks",
+    imagePosition: "left",
+    imageSrc:
+      "https://framerusercontent.com/images/31CkgkHTzMaDmMXfQoneWYrv3Fg.jpg?width=678&height=820",
+  },
 ] as const
 
 export default function Page() {
@@ -27,11 +52,17 @@ export default function Page() {
 
       <Hero14Example />
 
-      {MENU_SECTIONS.map((section, index) => (
-        <FadeIn key={section.key} delay={index * 0.05}>
-          <DessertsMenu sectionKey={section.key} imagePosition={section.imagePosition} />
-        </FadeIn>
-      ))}
+      <section id="menu" >
+{MENU_SECTIONS.map((section, index) => (
+  <FadeIn key={section.key} delay={index * 0.05}>
+    <DessertsMenu
+      sectionKey={section.key}
+      imagePosition={section.imagePosition}
+      imageSrc={section.imageSrc}
+    />
+  </FadeIn>
+))}
+      </section>
 
       <FadeIn>
         <StoryCarousel />

@@ -140,6 +140,9 @@
     font-family: var(--font-arabic);
   }
 }
+  section{
+    @apply py-30
+  }
   html{
     scroll-behavior: smooth;
   }

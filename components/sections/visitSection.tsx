@@ -69,12 +69,12 @@ export function VisitSection() {
   ]
 
   return (
-    <section className="mx-auto w-full max-w-6xl px-4 py-16">
+    <section id="contact" className="mx-auto w-full max-w-6xl ">
       {/* Header */}
       <div className="mx-auto mb-12 flex max-w-xl flex-col items-center text-center">
         <Badge
           variant="secondary"
-          className="mb-3 rounded-md font-mono text-xs uppercase tracking-wide"
+          className="mb-3 rounded-md text-xs uppercase tracking-wide"
         >
           {t("eyebrow")}
         </Badge>
