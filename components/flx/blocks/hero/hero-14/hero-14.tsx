@@ -104,25 +104,6 @@ function Reveal({
     </motion.div>
   )
 }
-
-export function Hero14({
-  title,
-  googleMapsUrl,
-  googleRating,
-  googleReviewCount,
-  description,
-  primaryCTA,
-  secondaryCTA,
-  image,
-  imageAlt = '',
-  logos = [],
-  animation = 'none',
-  variant = 'standard',
-}: Readonly<Hero14Props>) {
-  const reduce = useReducedMotion()
-  const animate = animation === 'subtle' && !reduce
-  const vs = variantStyles[variant]
-
   function StarRating({ rating }: Readonly<{ rating: number }>) {
   return (
     <div className="relative flex items-center gap-0.5">
@@ -153,6 +134,25 @@ export function Hero14({
     </div>
   )
 }
+
+export function Hero14({
+  title,
+  googleMapsUrl,
+  googleRating,
+  googleReviewCount,
+  description,
+  primaryCTA,
+  secondaryCTA,
+  image,
+  imageAlt = '',
+  logos = [],
+  animation = 'none',
+  variant = 'standard',
+}: Readonly<Hero14Props>) {
+  const reduce = useReducedMotion()
+  const animate = animation === 'subtle' && !reduce
+  const vs = variantStyles[variant]
+
 
   const eyebrowElement = googleRating != null && (
     <a 

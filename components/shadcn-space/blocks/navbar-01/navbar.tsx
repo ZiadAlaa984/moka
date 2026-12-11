@@ -5,7 +5,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList } from "@/components/ui/navigation-menu";
 import { cn } from "@/lib/utils";
 import { ArrowUpRight, Globe, TextAlignJustify } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect,  useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { motion, useReducedMotion } from "motion/react";
@@ -118,13 +118,11 @@ const Navbar = () => {
 
   // Scrollspy: watch every section referenced by a nav link's hash and mark
   // whichever one currently crosses the header line as active.
-  const navigationDataRef = useRef(navigationData);
-  navigationDataRef.current = navigationData;
 
   useEffect(() => {
-    const hashLinks = navigationDataRef.current
-      .map((item) => item.href)
-      .filter((href) => href.startsWith("#"));
+const hashLinks = navigationData
+  .map((item) => item.href)
+  .filter((href) => href.startsWith("#"));
 
     if (hashLinks.length === 0) return;
 

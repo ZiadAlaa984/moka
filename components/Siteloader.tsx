@@ -1,42 +1,50 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 const STORAGE_KEY = "moka-loader-shown";
 
+function subscribe(callback: () => void) {
+  window.addEventListener("storage", callback);
+
+  return () => window.removeEventListener("storage", callback);
+}
+
+function getSnapshot() {
+  return sessionStorage.getItem(STORAGE_KEY) !== "1";
+}
+
+function getServerSnapshot() {
+  return false;
+}
+
 export function SiteLoader() {
-  const [show, setShow] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const shouldShow = useSyncExternalStore(
+    subscribe,
+    getSnapshot,
+    getServerSnapshot
+  );
+
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    // Only play the full loader once per browser session.
-    const alreadyShown =
-      typeof window !== "undefined" &&
-      sessionStorage.getItem(STORAGE_KEY) === "1";
-
-    if (alreadyShown) return;
-
-    setMounted(true);
-    setShow(true);
+    if (!shouldShow) return;
 
     const timer = setTimeout(
       () => {
-        setShow(false);
         sessionStorage.setItem(STORAGE_KEY, "1");
+        window.dispatchEvent(new Event("storage"));
       },
       reduceMotion ? 400 : 1500
     );
 
     return () => clearTimeout(timer);
-  }, [reduceMotion]);
-
-  if (!mounted) return null;
+  }, [shouldShow, reduceMotion]);
 
   return (
-    <AnimatePresence onExitComplete={() => setMounted(false)}>
-      {show && (
+    <AnimatePresence>
+      {shouldShow  && (
         <motion.div
           key="site-loader"
           className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-background"
