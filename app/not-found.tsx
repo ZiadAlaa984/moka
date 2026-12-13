@@ -8,5 +8,5 @@ export default function GlobalNotFound() {
         </div>
       </body>
     </html>
-  );
+  )
 }
