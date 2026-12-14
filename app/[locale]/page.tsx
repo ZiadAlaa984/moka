@@ -30,12 +30,12 @@ const MENU_SECTIONS = [
     imageSrc:
       "https://framerusercontent.com/images/nYHIHNr1MmQNqlOebRjjxF17A.jpg?width=678&height=820",
   },
-  {
-    key: "desserts",
-    imagePosition: "right",
-    imageSrc:
-      "https://framerusercontent.com/images/kP1MQngBtVbUXlBUbnbOQ0ASgs.jpg?width=678&height=820",
-  },
+  //{
+    //key: "desserts",
+   // imagePosition: "right",
+   // imageSrc:
+    //  "https://framerusercontent.com/images/kP1MQngBtVbUXlBUbnbOQ0ASgs.jpg?width=678&height=820",
+ // },
   {
     key: "drinks",
     imagePosition: "left",
