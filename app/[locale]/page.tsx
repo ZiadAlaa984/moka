@@ -18,12 +18,12 @@ const MENU_SECTIONS = [
     imageSrc:
       "https://framerusercontent.com/images/SbzzoIWmnBo4ySzw2xqln0kQFk.jpg?width=678&height=820",
   },
-  {
-    key: "mains",
-    imagePosition: "right",
-    imageSrc:
-      "https://framerusercontent.com/images/kuzS5CcY8tERg2J7zLZIhI1cIE.jpg?width=678&height=820",
-  },
+  //{
+   // key: "mains",
+//imagePosition: "right",
+  //  imageSrc:
+    //  "https://framerusercontent.com/images/kuzS5CcY8tERg2J7zLZIhI1cIE.jpg?width=678&height=820",
+  //},
   {
     key: "sides",
     imagePosition: "left",
