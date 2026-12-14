@@ -1,4 +1,3 @@
-
 name: Moka CI/CD
 
 on:
@@ -100,21 +99,4 @@ jobs:
           path: .
 
       - name: Deploy to Vercel
-        id: deploy
-        run: |
-          deployment_output=$(vercel deploy --prebuilt --prod --token="${{ secrets.VERCEL_TOKEN }}" 2>&1) || {
-            printf '%s\n' "$deployment_output"
-            exit 1
-          }
-          printf '%s\n' "$deployment_output"
-          deployment_url=$(printf '%s\n' "$deployment_output" | grep 'Production:' | grep -Eo 'https://[^[:space:]]+' | tail -n 1)
-          if [ -z "$deployment_url" ]; then
-            echo "Could not find the production URL in the Vercel CLI output." >&2
-            exit 1
-          fi
-          echo "url=$deployment_url" >> "$GITHUB_OUTPUT"
-
-      - name: Show deployment link
-        env:
-          DEPLOYMENT_URL: ${{ steps.deploy.outputs.url }}
-        run: echo "Production deployment: [$DEPLOYMENT_URL]($DEPLOYMENT_URL)" >> "$GITHUB_STEP_SUMMARY"
+        run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
